@@ -1,0 +1,30 @@
+#!/usr/bin/make -f
+
+export DH_VERBOSE = 1
+P = debian/mcp-server-chrome-devtools
+D = $(P)/usr/share/mcp-server-chrome-devtools
+
+%:
+	dh $@
+
+override_dh_auto_clean:
+	rm -rf node_modules
+
+override_dh_auto_build:
+	npm ci --omit=dev --no-audit --no-fund
+
+override_dh_auto_test:
+	node --test test/*.test.mjs
+	appstreamcli validate --no-net debian/mcp-server-chrome-devtools.metainfo.xml
+
+override_dh_auto_install:
+	install -d $(D)
+	cp -r src node_modules package.json server.json $(D)/
+	rm -rf $(D)/node_modules/.bin $(D)/node_modules/.package-lock.json
+	install -D -m 755 debian/mcp-server-chrome-devtools.wrapper $(P)/usr/bin/mcp-server-chrome-devtools
+	install -D -m 644 debian/mcp-server-chrome-devtools.metainfo.xml \
+	    $(P)/usr/share/metainfo/cz.vitexsoftware.mcp-server-chrome-devtools.metainfo.xml
+	install -D -m 644 debian/mcp-server-chrome-devtools.svg \
+	    $(P)/usr/share/icons/hicolor/scalable/apps/mcp-server-chrome-devtools.svg
+	install -D -m 644 debian/mcp-server-chrome-devtools-service.svg \
+	    $(P)/usr/share/icons/hicolor/scalable/apps/mcp-server-chrome-devtools-service.svg

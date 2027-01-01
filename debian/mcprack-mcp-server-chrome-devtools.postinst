@@ -1,0 +1,21 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+  configure)
+    if getent passwd mcprack >/dev/null 2>&1 && [ -d /usr/lib/mcprack ]; then
+      su -s /bin/sh mcprack -c "cd /usr/lib/mcprack && set -a; . /etc/mcprack/env; set +a; \
+        mcprack server create mcp-server-chrome-devtools \
+          --label 'Chrome DevTools' \
+          --transport stdio \
+          --command /usr/bin/mcp-server-chrome-devtools \
+          --category debian \
+          --set-env CHROME_DEVTOOLS_READ_ONLY=true \
+          --enabled" || true
+    fi
+    ;;
+esac
+
+#DEBHELPER#
+
+exit 0

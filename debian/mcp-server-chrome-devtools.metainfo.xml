@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>cz.vitexsoftware.mcp-server-chrome-devtools</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>BSD-3-Clause</project_license>
+  <name>Chrome DevTools MCP Server</name>
+  <summary>Debug web pages in headless Chromium from an AI assistant</summary>
+  <description>
+    <p>MCP server that lets AI assistants open web pages, inspect console and network activity, take screenshots and profile performance.</p>
+    <p>Access to private networks is blocked by default.</p>
+  </description>
+  <developer id="cz.vitexsoftware"><name>Vítězslav Dvořák</name></developer>
+  <url type="homepage">https://github.com/Vitexus/mcp-server-chrome-devtools</url>
+  <url type="vcs-browser">https://github.com/Vitexus/mcp-server-chrome-devtools</url>
+  <url type="bugtracker">https://github.com/Vitexus/mcp-server-chrome-devtools/issues</url>
+  <provides><binary>mcp-server-chrome-devtools</binary></provides>
+  <icon type="stock">mcp-server-chrome-devtools</icon>
+  <releases><release version="1.17.0" date="2027-01-01"/></releases>
+</component>

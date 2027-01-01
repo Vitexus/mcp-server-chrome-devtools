@@ -1,0 +1,41 @@
+Source: mcp-server-chrome-devtools
+Section: javascript
+Priority: optional
+Maintainer: Vítězslav Dvořák <info@vitexsoftware.cz>
+Build-Depends:
+ appstream,
+ debhelper-compat (= 13),
+ nodejs (>= 20.19),
+ npm,
+Standards-Version: 4.7.0
+Homepage: https://github.com/Vitexus/mcp-server-chrome-devtools
+Vcs-Git: https://github.com/Vitexus/mcp-server-chrome-devtools.git
+Vcs-Browser: https://github.com/Vitexus/mcp-server-chrome-devtools
+Rules-Requires-Root: no
+
+Package: mcp-server-chrome-devtools
+Architecture: all
+Depends:
+ ${misc:Depends},
+ chromium,
+ nodejs (>= 20.19),
+ hicolor-icon-theme,
+Recommends:
+ chromium-sandbox,
+ ffmpeg,
+Description: MCP server for Chrome DevTools in headless Chromium
+ A Model Context Protocol (MCP) server that lets AI assistants open web
+ pages, inspect console and network activity, take screenshots and profile
+ performance. It packages Google's chrome-devtools-mcp with headless,
+ isolated defaults and blocked access to private networks.
+
+Package: mcprack-mcp-server-chrome-devtools
+Architecture: all
+Depends:
+ ${misc:Depends},
+ mcprack (>= 1.6.0),
+ mcp-server-chrome-devtools (= ${binary:Version}),
+Description: Registers Chrome DevTools MCP server into mcprack catalog
+ Companion package for mcp-server-chrome-devtools. Installing it registers the
+ mcp-server-chrome-devtools binary as an available MCP server in the local
+ mcprack instance; removing it unregisters it again.

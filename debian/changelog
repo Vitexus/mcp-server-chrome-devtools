@@ -1,0 +1,5 @@
+mcp-server-chrome-devtools (1.17.0-1) unstable; urgency=medium
+
+  * Initial packaging of chrome-devtools-mcp 1.17.0 for MCPRack (vitex#444).
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Fri, 01 Jan 2027 03:00:00 +0100

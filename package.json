@@ -1,0 +1,14 @@
+{
+  "name": "mcp-server-chrome-devtools",
+  "version": "1.17.0",
+  "description": "Chrome DevTools MCP server packaged for MCPRack",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20.19.0" },
+  "scripts": {
+    "postinstall": "node scripts/patch-upstream.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": { "chrome-devtools-mcp": "1.17.0" }
+}
