@@ -71,3 +71,12 @@ export function startNetGuard() {
     server.listen(0, '127.0.0.1', () => { server.unref(); resolve(server); });
   });
 }
+
+// The proxy only filters the browser. Upstream also calls fetch() from Node
+// (DevTools resource loading such as source maps), so that path is closed and
+// caller arguments, which could loosen the browser settings, are dropped.
+export function lockDown(argv, enforced, scope = globalThis) {
+  scope.fetch = () => Promise.reject(new Error('Network access outside the browser is disabled.'));
+  const ignored = argv.splice(2, Infinity, ...enforced, '--no-source-maps');
+  if (ignored.length) console.error(`Ignoring ${ignored.length} argument(s) while the network guard is active.`);
+}

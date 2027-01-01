@@ -3,7 +3,7 @@ import {existsSync, mkdtempSync, rmSync} from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {isReadOnlyMode} from './annotate.mjs';
-import {startNetGuard} from './netguard.mjs';
+import {lockDown, startNetGuard} from './netguard.mjs';
 
 // Only the host administrator may open the internal network: a marker file,
 // not an environment variable that an MCP client could set for itself.
@@ -31,7 +31,9 @@ if (!existsSync(ALLOW_PRIVATE)) {
   args.push(`--proxy-server=http://127.0.0.1:${guard.address().port}`,
     '--chrome-arg=--proxy-bypass-list=<-loopback>',
     '--chrome-arg=--force-webrtc-ip-handling-policy=disable_non_proxied_udp');
+  lockDown(process.argv, args);
+} else {
+  process.argv.splice(2, 0, ...args);
 }
-process.argv.splice(2, 0, ...args);
 
 await import('../node_modules/chrome-devtools-mcp/out/Default/gen/src/bin/chrome-devtools-mcp.js');

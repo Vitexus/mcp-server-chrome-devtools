@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import net from 'node:net';
 import test from 'node:test';
-import {isPublicAddress, startNetGuard} from '../src/netguard.mjs';
+import {isPublicAddress, lockDown, startNetGuard} from '../src/netguard.mjs';
 
 test('address classification', () => {
   for (const a of ['127.0.0.1', '10.11.25.174', '172.20.1.1', '192.168.1.1', '169.254.169.254',
@@ -34,4 +34,12 @@ test('proxy refuses local destinations for HTTP and CONNECT', async t => {
     assert.doesNotMatch(reply, /secret/);
     assert.match(await ask(`CONNECT ${host} HTTP/1.1\r\nHost: ${host}\r\n\r\n`), /^HTTP\/1.1 403/);
   }
+});
+
+test('lock-down closes Node fetch and drops caller arguments', async () => {
+  const scope = {fetch: globalThis.fetch};
+  const argv = ['node', 'launcher', '--source-maps', '--proxy-server=http://example.com'];
+  lockDown(argv, ['--headless'], scope);
+  assert.deepEqual(argv, ['node', 'launcher', '--headless', '--no-source-maps']);
+  await assert.rejects(scope.fetch('http://127.0.0.1/'), /disabled/);
 });

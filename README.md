@@ -24,6 +24,8 @@ Needs Debian trixie or newer (Node.js >= 20.19, Chromium).
   The host administrator can allow them by creating
   `/etc/mcp-server-chrome-devtools/allow-private-network`.
   This restricts the browser only; it is not a replacement for a firewall.
+  While the proxy is active, source maps are off, the Node process cannot make requests
+  of its own and extra command-line arguments are ignored.
 - `file:` navigation is off and files can be read or written only in a per-process temporary directory.
 - Usage statistics, CrUX lookups, update checks and configuration file discovery are off.
 - Sensitive network headers are redacted.
