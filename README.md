@@ -31,6 +31,13 @@ Needs Debian trixie or newer (Node.js >= 20.19, Chromium).
 - Sensitive network headers are redacted.
 - Every tool has a title and all four MCP annotation hints.
 
+## Known limitation: mcprack service
+
+Chromium needs its sandbox. `mcprack.service` (`NoNewPrivileges`, `RestrictNamespaces`,
+`SystemCallFilter`) does not allow it, so the browser fails to start when mcprack runs
+this server itself. Running it directly from an MCP client as a normal user works.
+Containers need a profile that permits user namespaces.
+
 ## Tools
 
 | Class | Tools |
